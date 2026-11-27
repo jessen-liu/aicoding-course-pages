@@ -231,7 +231,24 @@ body:not(.toc-open) .toc-toggle{display:block;}
   .toc-toggle{display:none !important;}
   .toc-close{display:none !important;}
   .wrap{margin:0 30px 0 304px;}
-}</style>
+}
+/* Platform-specific model configuration, isolated from the course module tabs. */
+.subline.model-providers{background:#fff;border:1px solid #dce4ee;border-left:3px solid #7b97b7;padding:22px;border-radius:10px}
+.model-provider-tabs{display:flex;gap:6px;border-bottom:1px solid #dce4ee;margin:16px 0 0;padding:0 2px}
+.model-provider-tab{appearance:none;border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;background:transparent;color:#67788e;padding:12px 16px;font-size:15px;font-weight:600;line-height:1.5;font-family:inherit;cursor:pointer;white-space:nowrap}
+.model-provider-tab:hover{background:#f0f4f9;color:#2c527e}
+.model-provider-tab[aria-selected="true"]{background:#eef3fa;border-bottom-color:#527ca8;color:#254f7e}
+.model-provider-panel{padding:8px 2px 0}
+.model-provider-panel[hidden]{display:none}
+.model-provider-steps{margin:14px 0 0;padding-left:25px;color:#3e4e64;font-size:16px;line-height:1.9}
+.model-provider-steps li{margin:12px 0;padding-left:4px}
+.model-provider-steps li::marker{color:#58799d;font-weight:600}
+.model-provider-steps a,.model-provider-fields code{overflow-wrap:anywhere;word-break:break-word}
+.model-provider-fields{margin-top:12px;padding:14px 18px;border:1px solid #dce5ef;border-radius:8px;background:#f5f8fc}
+.model-provider-fields p{margin:6px 0}
+.model-provider-fields code{font-size:.95em;white-space:normal;color:#244e7d}
+@media(max-width:640px){.subline.model-providers{padding:18px 14px}.model-provider-tabs{gap:0;padding:0}.model-provider-tab{padding:11px 10px;font-size:14px}.model-provider-fields{padding:12px}.model-provider-steps{padding-left:21px}}
+</style>
 <link rel="stylesheet" href="assets/course-theme.css?v=3">
 </head>
 <body class="course-handbook">
@@ -587,17 +604,41 @@ ai.md文件是本项目唯一权威规格；与其他任何文档/技能指南�
       <p class="instr"><b>Step 2：</b>调试、修改、优化</p>
       <p class="instr"><b>Step 3：</b>在 PC 端进行模型配置，然后投入实际使用，验证功能</p>
 
-      <div class="subline">
+      <div class="subline model-providers" id="model-provider-config">
         <div class="subline-head"><span class="chip">副线任务</span><span>模型配置（同步）</span></div>
-        <p class="instr">在 Gemini 中输入：</p>
-        <div class="prompt"><button class="copy" onclick="copyPrompt(this)">复制</button>
-<div class="ptext">阿里的千问怎么获取？</div></div>
-        <p class="instr"><b>1、</b>用电脑浏览器打开 bailian.console.aliyun.com；</p>
-        <p class="instr"><b>2、</b>使用你的支付宝 / 淘宝 / 阿里云账号扫码直接登录；</p>
-        <p class="instr"><b>3、</b>找到并点击「API-KEY」（或「API-KEY 管理」），「创建新的 API-KEY」，复制；</p>
-        <p class="instr"><b>4、</b>拷屏阿里云提供的大模型，问 Gemini，哪个最合适我们的应用；</p>
-        <p class="instr"><b>5、</b>在错题本的 PC 端填入：</p>
-        <p class="instr">模型名称填写：qwen3.5-omni-plus<br>API 地址（Base URL）填写：https://dashscope.aliyuncs.com/compatible-mode/v1<br>填入你的 API-KEY 即可直接使用！</p>
+        <div class="model-provider-tabs" role="tablist" aria-label="模型服务平台">
+          <button type="button" class="model-provider-tab" id="provider-tab-huawei" role="tab" aria-selected="true" aria-controls="provider-panel-huawei" tabindex="0">华为云MaaS</button>
+          <button type="button" class="model-provider-tab" id="provider-tab-deepseek" role="tab" aria-selected="false" aria-controls="provider-panel-deepseek" tabindex="-1">DeepSeek开放平台</button>
+        </div>
+        <div class="model-provider-panel" id="provider-panel-huawei" role="tabpanel" aria-labelledby="provider-tab-huawei" tabindex="0">
+          <ol class="model-provider-steps">
+            <li>确保课前准备工作时，已经申请华为云账号并完成实名认证，必要时充值10元；</li>
+            <li>用电脑浏览器打开如下链接，用注册的 华为云账号/手机号/邮箱等登录：<a href="https://console.huaweicloud.com/maas/?locale=zh-cn&amp;region=cn-southwest-2#/model-studio/experience?versionId=2355e04f-573c-4e57-8f38-ca1073ca706f&amp;modelName=deepseek-v4.1-flash&amp;servedModelVersionId=61af969c-c3ca-404c-b0ed-7dd290697f73&amp;experienceModelType=ResidentService&amp;supportMobile=true" target="_blank" rel="noopener noreferrer">打开华为云 MaaS 控制台</a></li>
+            <li>找到左侧的“在线推理”，在中间找到“DeepSeek-V4.1-Flash-1017”，点击其右侧的“开通服务”；</li>
+            <li>找到并点击「API-KEY」（或「API-KEY 管理」），「创建 API-KEY」，复制；</li>
+            <li>在错题本的 PC 端填入：
+              <div class="model-provider-fields">
+                <p>模型名称填写：<code>deepseek-v4.1-flash-1017</code></p>
+                <p>API 地址（Base URL）填写：<code>https://api.modelarts-maas.com/openai/v1</code></p>
+                <p>填入你的 API-KEY 即可直接使用！</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="model-provider-panel" id="provider-panel-deepseek" role="tabpanel" aria-labelledby="provider-tab-deepseek" tabindex="0" hidden>
+          <ol class="model-provider-steps">
+            <li>确保课前准备工作时，已经注册DeepSeek账号并完成认证，必要时充值10元；</li>
+            <li>电脑浏览器打开如下链接，用注册DeepSeek的 手机号/微信等登录：<a href="https://platform.deepseek.com/" target="_blank" rel="noopener noreferrer">https://platform.deepseek.com/</a></li>
+            <li>找到并点击「API-KEY」（或「API-KEY 管理」），「创建 API-KEY」，复制；</li>
+            <li>在错题本的 PC 端填入：
+              <div class="model-provider-fields">
+                <p>模型名称填写：<code>deepseek-flash</code></p>
+                <p>API 地址（Base URL）填写：<code>https://api.deepseek.com</code></p>
+                <p>填入你的 API-KEY 即可直接使用！</p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -1180,6 +1221,35 @@ function buildToc(){
   measure();
   if(window.ResizeObserver){new ResizeObserver(measure).observe(banner);}
   else{window.addEventListener('resize',measure);}
+})();
+</script>
+<script>
+(function(){
+  var root=document.getElementById('model-provider-config');
+  if(!root)return;
+  var tabs=Array.prototype.slice.call(root.querySelectorAll('.model-provider-tab'));
+  function select(index,focus){
+    tabs.forEach(function(tab,i){
+      var active=i===index;
+      tab.setAttribute('aria-selected',active?'true':'false');
+      tab.tabIndex=active?0:-1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;
+    });
+    if(focus)tabs[index].focus();
+  }
+  tabs.forEach(function(tab,index){
+    tab.addEventListener('click',function(){select(index,false);});
+    tab.addEventListener('keydown',function(event){
+      var next=index;
+      if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+      else if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;
+      else if(event.key==='Home')next=0;
+      else if(event.key==='End')next=tabs.length-1;
+      else return;
+      event.preventDefault();
+      select(next,true);
+    });
+  });
 })();
 </script>
 </body>
