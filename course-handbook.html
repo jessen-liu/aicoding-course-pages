@@ -22,8 +22,9 @@ body{margin:0;background:var(--bg);color:var(--ink);
   padding:5px 16px;border-radius:999px;letter-spacing:.5px;white-space:nowrap;}
 .step-title{margin:0;font-weight:700;font-size:19px;}
 .instr{margin:12px 0;color:var(--ink);}
-.mark{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:1px 9px;
-  margin-right:8px;letter-spacing:.5px;vertical-align:2px;}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+  border-radius:6px;margin-right:8px;vertical-align:-4px;}
+.mark svg{width:14px;height:14px;display:block;}
 .mark.act{background:#dbeafe;color:#1d4ed8;}
 .mark.tip{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;}
 .instr .ico{margin-right:4px;}
@@ -331,8 +332,8 @@ img[data-zoom]{cursor:zoom-in;}
 <div class="ptext">请生成父母用的移动端单机网页版原型</div></div>
 <div class="prompt"><button class="copy" onclick="copyPrompt(this)">复制</button>
 <div class="ptext">根据上面的交流和原型设计情况，完成一份需求分析文档</div></div>
-      <p class="instr"><span class="mark act">动作</span>将以上网页版错题本原型、移动端单机网页版原型、需求分析文档，分别下载，重命名为pc.html、mobile.html、prd.md，并存放在前面创建的 AI-Coding 目录下</p>
-      <p class="instr"><span class="mark tip">提醒</span>鼓励大家自己做，如果遇到困难可以下载如下文件以便任务推进，但会影响评分</p>
+      <p class="instr"><span class="mark act" role="img" aria-label="动作"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>将以上网页版错题本原型、移动端单机网页版原型、需求分析文档，分别下载，重命名为pc.html、mobile.html、prd.md，并存放在前面创建的 AI-Coding 目录下</p>
+      <p class="instr"><span class="mark tip" role="img" aria-label="提醒"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>鼓励大家自己做，如果遇到困难可以下载如下文件以便任务推进，但会影响评分</p>
       <div class="filecard">
         <span class="ficon" aria-hidden="true">MD</span>
         <div class="fmeta"><b>prd.md</b><span>需求分析与设计文档（PRD） · 约 7 KB · 点击右侧按钮下载</span></div>
@@ -442,8 +443,8 @@ img[data-zoom]{cursor:zoom-in;}
       <p class="instr"><b>4、</b>输入：</p>
 <div class="prompt"><button class="copy" onclick="copyPrompt(this)">复制</button>
 <div class="ptext">根据上面的交互，生成新的需求分析md文档</div></div>
-      <p class="instr"><b>5、</b><span class="mark act">动作</span>将以上PC端AI增强原型、移动端AI增强原型、需求分析文档，分别下载，重命名为ai-pc.html、ai-mobile.html、ai-prd.md，并存放在前面创建的 AI-Coding 目录下</p>
-      <p class="instr"><span class="mark tip">提醒</span>鼓励大家自己做，如果遇到困难可以下载如下文件以便任务推进，但会影响评分</p>
+      <p class="instr"><b>5、</b><span class="mark act" role="img" aria-label="动作"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>将以上PC端AI增强原型、移动端AI增强原型、需求分析文档，分别下载，重命名为ai-pc.html、ai-mobile.html、ai-prd.md，并存放在前面创建的 AI-Coding 目录下</p>
+      <p class="instr"><span class="mark tip" role="img" aria-label="提醒"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>鼓励大家自己做，如果遇到困难可以下载如下文件以便任务推进，但会影响评分</p>
       <div class="filecard">
         <span class="ficon" aria-hidden="true">MD</span>
         <div class="fmeta"><b>ai-prd.md</b><span>AI 增强需求分析与设计文档 · 约 10 KB · 点击右侧按钮下载</span></div>
