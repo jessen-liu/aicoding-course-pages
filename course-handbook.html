@@ -28,6 +28,8 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .mark.act{background:#dbeafe;color:#1d4ed8;}
 .mark.tip{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;}
 .instr .ico{margin-right:4px;}
+.quote{background:var(--accent-soft);border:1px solid #d8e4fb;border-left:4px solid var(--accent);
+  border-radius:10px;padding:14px 20px;margin:16px 0;font-size:17px;line-height:2;color:var(--ink);}
 .prep-note{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;
   background:#f8fafc;border:1px solid var(--line);border-left:3px solid #94a3b8;
   border-radius:9px;padding:9px 13px;margin:0 0 12px;color:#52606d;font-size:13.5px;}
@@ -298,13 +300,23 @@ img[data-zoom]{cursor:zoom-in;}
 
     
 
+    <section class="step" id="hello" data-toc="热身：Hello Huawei">
+      <div class="step-head">
+        <span class="badge">热身</span><h2 class="step-title">Hello Huawei</h2>
+      </div>
+      <div class="prompt"><button class="copy" onclick="copyPrompt(this)">复制</button>
+<div class="ptext">我想知道自己在华为工作了多少天，请用市面上任意的AI编程工具（比如Gemini Canvas、TraeWork、WorkBuddy等），完成这个应用编程。</div></div>
+      <p class="instr"><b>探讨：</b>我们已经过了一开始的兴奋期。对着这个AI编程的结果，你觉得有什么不足？</p>
+    </section>
+
     <section class="step" id="setup" data-toc="启动项目">
       <div class="step-head">
         <span class="badge">01</span><h2 class="step-title">启动项目</h2>
       </div>
-      <p class="instr"><b>1、</b>建立目录“AI-Coding”，新建任务中选择此目录</p>
-      <p class="instr"><b>2、</b>允许完全访问</p>
-      <p class="instr"><b>3、</b>模型选“快速”、DeepSeek V4.1、DeepSeek V4.1-flash</p>
+      <p class="instr"><b>1、</b>打开私人电脑，建立目录“ai-coding/mistake book”</p>
+      <p class="instr"><b>2、</b>打开WorkBuddy，新建任务中选择此目录</p>
+      <p class="instr"><b>3、</b>允许完全访问</p>
+      <p class="instr"><b>4、</b>模型选“快速”或“DeepSeek V4.1-flash”</p>
     </section>
 
     <section class="step" id="wb-ask" data-toc="WorkBuddy 梳理需求和原型设计">
@@ -332,7 +344,7 @@ img[data-zoom]{cursor:zoom-in;}
 <div class="ptext">请生成父母用的移动端单机网页版原型</div></div>
 <div class="prompt"><button class="copy" onclick="copyPrompt(this)">复制</button>
 <div class="ptext">根据上面的交流和原型设计情况，完成一份需求分析文档</div></div>
-      <p class="instr"><span class="mark act" role="img" aria-label="动作"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>将以上网页版错题本原型、移动端单机网页版原型、需求分析文档，分别下载，重命名为pc.html、mobile.html、prd.md，并存放在前面创建的 AI-Coding 目录下</p>
+      <p class="instr"><span class="mark act" role="img" aria-label="动作"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>将以上网页版错题本原型、移动端单机网页版原型、需求分析文档，分别下载，重命名为pc.html、mobile.html、prd.md，并存放在前面创建的目录下</p>
       <p class="instr"><span class="mark tip" role="img" aria-label="提醒"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>鼓励大家自己做，如果遇到困难可以下载如下文件以便任务推进，但会影响评分</p>
       <div class="filecard">
         <span class="ficon" aria-hidden="true">MD</span>
@@ -443,7 +455,7 @@ img[data-zoom]{cursor:zoom-in;}
       <p class="instr"><b>4、</b>输入：</p>
 <div class="prompt"><button class="copy" onclick="copyPrompt(this)">复制</button>
 <div class="ptext">根据上面的交互，生成新的需求分析md文档</div></div>
-      <p class="instr"><b>5、</b><span class="mark act" role="img" aria-label="动作"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>将以上PC端AI增强原型、移动端AI增强原型、需求分析文档，分别下载，重命名为ai-pc.html、ai-mobile.html、ai-prd.md，并存放在前面创建的 AI-Coding 目录下</p>
+      <p class="instr"><b>5、</b><span class="mark act" role="img" aria-label="动作"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>将以上PC端AI增强原型、移动端AI增强原型、需求分析文档，分别下载，重命名为ai-pc.html、ai-mobile.html、ai-prd.md，并存放在前面创建的目录下</p>
       <p class="instr"><span class="mark tip" role="img" aria-label="提醒"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>鼓励大家自己做，如果遇到困难可以下载如下文件以便任务推进，但会影响评分</p>
       <div class="filecard">
         <span class="ficon" aria-hidden="true">MD</span>
@@ -485,7 +497,7 @@ img[data-zoom]{cursor:zoom-in;}
         </div>
         <div class="model-provider-panel" id="provider-panel-huawei" role="tabpanel" aria-labelledby="provider-tab-huawei" tabindex="0">
           <ol class="model-provider-steps">
-            <li>确保课前准备工作时，已经申请华为云账号并完成实名认证，必要时充值10元不等；</li>
+            <li>确保课前准备工作时，已经申请华为云账号并完成实名认证，根据需求，进行充值；</li>
             <li>用电脑浏览器打开如下链接，用注册的 华为云账号/手机号/邮箱等登录：<a href="https://console.huaweicloud.com/maas/?locale=zh-cn&amp;region=cn-southwest-2#/model-studio/experience?versionId=2355e04f-573c-4e57-8f38-ca1073ca706f&amp;modelName=deepseek-v4.1-flash&amp;servedModelVersionId=61af969c-c3ca-404c-b0ed-7dd290697f73&amp;experienceModelType=ResidentService&amp;supportMobile=true" target="_blank" rel="noopener noreferrer">打开华为云 MaaS 控制台</a></li>
             <li>找到左侧的“在线推理”，在中间找到“DeepSeek-V4.1-Flash-1017”，点击其右侧的“开通服务”；</li>
             <li>找到并点击「API-KEY」（或「API-KEY 管理」），「创建 API-KEY」，复制；</li>
@@ -500,7 +512,7 @@ img[data-zoom]{cursor:zoom-in;}
         </div>
         <div class="model-provider-panel" id="provider-panel-deepseek" role="tabpanel" aria-labelledby="provider-tab-deepseek" tabindex="0" hidden>
           <ol class="model-provider-steps">
-            <li>确保课前准备工作时，已经注册DeepSeek账号并完成认证，必要时充值10元；</li>
+            <li>确保课前准备工作时，已经注册DeepSeek账号并完成认证，根据需求，进行充值；</li>
             <li>电脑浏览器打开如下链接，用注册DeepSeek的 手机号/微信等登录：<a href="https://platform.deepseek.com/" target="_blank" rel="noopener noreferrer">https://platform.deepseek.com/</a></li>
             <li>找到并点击「API-KEY」（或「API-KEY 管理」），「创建 API-KEY」，复制；</li>
             <li>在错题本的 PC 端填入：
@@ -583,7 +595,7 @@ img[data-zoom]{cursor:zoom-in;}
       <div class="step-head">
         <span class="badge">附录</span><h2 class="step-title">非程序员 AI 编程实战技巧（33 条金律）</h2>
       </div>
-      <p class="instr">AI 就像一个很能干但特别粗心大意的大男孩。它不缺智慧，缺的是你精确的指挥和递给它的现场。<b>把现场交给 AI，把把控留给自己。</b>代码越来越便宜，判断力越来越贵。AI 是副驾驶，不是自动驾驶——方向盘始终在你手里。</p>
+      <p class="instr quote"><b>AI 就像一个很能干但特别粗心大意的大男孩。它不缺智慧，缺的是你精确的指挥和递给它的现场。<br>把现场交给 AI，把把控留给自己。代码越来越便宜，判断力越来越贵。<br>AI 是副驾驶，不是自动驾驶——方向盘始终在你手里。</b></p>
 
       <div class="law-group">
         <h3>一、给上下文：信息越准越省事</h3>
